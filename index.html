@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 关键：适配微信移动端 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <title>圣诞快乐 - 圣诞树</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        /* 圣诞树容器 */
+        .christmas-tree {
+            position: relative;
+        }
+        /* 圣诞树主体 */
+        .tree {
+            position: relative;
+        }
+        /* 圣诞树树冠（三层） */
+        .tree-top {
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 100px solid #228B22;
+            margin: 0 auto;
+        }
+        .tree-middle {
+            width: 0;
+            height: 0;
+            border-left: 80px solid transparent;
+            border-right: 80px solid transparent;
+            border-bottom: 120px solid #228B22;
+            margin: -20px auto 0;
+        }
+        .tree-bottom {
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-bottom: 140px solid #228B22;
+            margin: -20px auto 0;
+        }
+        /* 圣诞树树干 */
+        .tree-trunk {
+            width: 30px;
+            height: 60px;
+            background: #8B4513;
+            margin: 0 auto;
+        }
+        /* 装饰球 */
+        .ornament {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            animation: blink 2s infinite alternate;
+        }
+        /* 星星（树顶） */
+        .star {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: #FFD700;
+            clip-path: polygon(
+                50% 0%,
+                61% 35%,
+                98% 35%,
+                68% 57%,
+                79% 91%,
+                50% 70%,
+                21% 91%,
+                32% 57%,
+                2% 35%,
+                39% 35%
+            );
+            animation: rotate 5s infinite linear;
+        }
+        /* 雪花 */
+        .snowflake {
+            position: absolute;
+            color: #fff;
+            font-size: 16px;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+        /* 动画效果 */
+        @keyframes blink {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+        @keyframes rotate {
+            0% { transform: translateX(-50%) rotate(0deg); }
+            100% { transform: translateX(-50%) rotate(360deg); }
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* 适配小屏手机 */
+        @media (max-width: 375px) {
+            .tree-top {
+                border-left: 40px solid transparent;
+                border-right: 40px solid transparent;
+                border-bottom: 70px solid #228B22;
+            }
+            .tree-middle {
+                border-left: 60px solid transparent;
+                border-right: 60px solid transparent;
+                border-bottom: 90px solid #228B22;
+            }
+            .tree-bottom {
+                border-left: 80px solid transparent;
+                border-right: 80px solid transparent;
+                border-bottom: 110px solid #228B22;
+            }
+            .tree-trunk {
+                width: 25px;
+                height: 50px;
+            }
+            .star {
+                width: 30px;
+                height: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="christmas-tree">
+        <!-- 树顶星星 -->
+        <div class="star"></div>
+        <!-- 圣诞树主体 -->
+        <div class="tree">
+            <div class="tree-top"></div>
+            <div class="tree-middle"></div>
+            <div class="tree-bottom"></div>
+            <div class="tree-trunk"></div>
+        </div>
+    </div>
+
+    <script>
+        // 生成装饰球
+        function createOrnaments() {
+            const tree = document.querySelector('.tree');
+            const colors = ['#FF0000', '#0000FF', '#FFD700', '#FF69B4', '#00FFFF'];
+            const positions = [
+                { top: '20%', left: '30%' },
+                { top: '35%', left: '70%' },
+                { top: '50%', left: '25%' },
+                { top: '65%', left: '75%' },
+                { top: '40%', left: '50%' },
+                { top: '60%', left: '40%' },
+                { top: '70%', left: '60%' }
+            ];
+            positions.forEach(pos => {
+                const ornament = document.createElement('div');
+                ornament.className = 'ornament';
+                ornament.style.top = pos.top;
+                ornament.style.left = pos.left;
+                ornament.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                ornament.style.animationDelay = `${Math.random() * 2}s`;
+                tree.appendChild(ornament);
+            });
+        }
+
+        // 生成雪花
+        function createSnowflakes() {
+            const body = document.body;
+            const count = 50; // 雪花数量
+            const snowflakes = ['❄️', '❅', '❆', '✻'];
+            for (let i = 0; i < count; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerText = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+                // 随机位置和动画时长
+                snowflake.style.left = `${Math.random() * 100}vw`;
+                snowflake.style.animationDuration = `${5 + Math.random() * 10}s`;
+                snowflake.style.animationDelay = `${Math.random() * 5}s`;
+                body.appendChild(snowflake);
+            }
+        }
+
+        // 页面加载后执行
+        window.onload = function() {
+            createOrnaments();
+            createSnowflakes();
+        };
+    </script>
+</body>
+</html>
